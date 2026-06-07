@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@300;400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Special+Elite&display=swap');
+@import "tailwindcss";
+
+:root {
+  --brass: #a16207;
+  --steel: #27272a;
+  --paper: #fefce8;
+  --ink: #1c1917;
+  --glow-red: #ef4444;
+  --glow-green: #22c55e;
+}
+
+@theme {
+  --font-sans: "Courier Prime", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Space Mono", ui-serif, system-ui, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-special: "Special Elite", cursive, monospace;
+}
+
+@keyframes spin-gear {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinning {
+  animation: spin-gear 4s linear infinite;
+}
+
+.spinning-fast {
+  animation: spin-gear 0.8s linear infinite;
+}
+
+.happy {
+  filter: drop-shadow(0 0 8px var(--glow-green));
+}
+
+.urgent {
+  filter: drop-shadow(0 0 8px var(--glow-red));
+}
+
+.machine-bg {
+  background: radial-gradient(circle at center, #222224 0%, #0d0d0e 100%);
+}
+
+.paper-roll {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Special Elite", "Courier Prime", monospace;
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.15);
+}
+
+/* scanline overlay mimicking 1940s radar screen or visual CRT terminals */
+.crt-overlay::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+  z-index: 9999;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Jittery teleprinter typewriter text animations */
+@keyframes teleprinter-jitter-print {
+  0% { transform: translate(0.3px, -0.1px); text-shadow: 0.5px 0.5px 0px rgba(0, 0, 0, 0.15); }
+  25% { transform: translate(-0.3px, 0.2px) rotate(0.02deg); text-shadow: 0.5px 0.8px 0px rgba(0, 0, 0, 0.12); }
+  50% { transform: translate(0.2px, -0.2px); text-shadow: 0.8px 0.5px 0px rgba(0, 0, 0, 0.18); }
+  75% { transform: translate(-0.2px, 0.1px) rotate(-0.02deg); text-shadow: 0.5px 0.6px 0px rgba(0, 0, 0, 0.14); }
+  100% { transform: translate(0.1px, -0.1px); text-shadow: 0.6px 0.5px 0px rgba(0, 0, 0, 0.16); }
+}
+
+.teleprinter-text {
+  font-family: "Special Elite", "Courier Prime", monospace !important;
+  animation: teleprinter-jitter-print 4s infinite ease-in-out;
+  display: inline-block;
+  letter-spacing: 0.03em;
+  opacity: 0.95;
+  filter: contrast(1.1) brightness(0.98);
+}
+
+/* Turing Avatar States CSS Animations */
+@keyframes head-thinking-tilt {
+  0%, 100% { transform: translateY(1.5px) rotate(1.5deg); }
+  50% { transform: translateY(2.5px) rotate(2.5deg); }
+}
+
+@keyframes head-happy-nod {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(3.5px) rotate(-1deg); }
+}
+
+@keyframes head-urgent-twitch {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  25% { transform: translate(0.5px, -0.5px) rotate(0.5deg); }
+  50% { transform: translate(-0.5px, 0.5px) rotate(-0.5deg); }
+  75% { transform: translate(0.5px, 0.5px) rotate(0deg); }
+}
+
+@keyframes hand-thinking-tap {
+  0%, 100% { transform: translateY(-38px) rotate(10deg); }
+  50% { transform: translateY(-41px) rotate(8deg); }
+}
+
+@keyframes hand-retracted {
+  0%, 100% { transform: translateY(80px); opacity: 0; }
+}
+
+@keyframes stamp-slabDown {
+  0% { transform: scale(3) rotate(-35deg); opacity: 0; }
+  15% { transform: scale(1) rotate(-15deg); opacity: 1; filter: drop-shadow(0 0 4px rgba(34,197,94,0.5)); }
+  90% { transform: scale(1) rotate(-15deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-15deg); opacity: 1; }
+}
+
+@keyframes urgent-pulse-glow {
+  0%, 100% { background-color: rgba(239, 68, 68, 0.05); box-shadow: inset 0 0 15px rgba(239, 68, 68, 0.3); }
+  50% { background-color: rgba(239, 68, 68, 0.22); box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.6); }
+}
+
+/* Animations hooks targeted by states classes */
+.thinking .turing-head {
+  animation: head-thinking-tilt 3s infinite ease-in-out;
+  transform-origin: 50px 72px;
+}
+
+.thinking .turing-hand {
+  animation: hand-thinking-tap 2.5s infinite ease-in-out;
+  transform-origin: 30px 105px;
+  opacity: 1 !important;
+}
+
+.happy-state .turing-head {
+  animation: head-happy-nod 1.2s infinite ease-in-out;
+  transform-origin: 50px 72px;
+}
+
+.happy-state .turing-hand {
+  transform: translateY(80px);
+  opacity: 0 !important;
+  transition: all 0.5s ease-in-out;
+}
+
+.happy-state .turing-cracked-stamp {
+  animation: stamp-slabDown 0.6s forwards cubic-bezier(0.175, 0.885, 0.32, 1.22);
+}
+
+.urgent-state .turing-head {
+  animation: head-urgent-twitch 0.3s infinite ease-in-out;
+  transform-origin: 50px 72px;
+}
+
+.urgent-state .turing-hand {
+  transform: translateY(80px);
+  opacity: 0 !important;
+  transition: all 0.5s ease-in-out;
+}
+
+.urgent-state-bg {
+  animation: urgent-pulse-glow 1s infinite alternate ease-in-out;
+}
+
+/* typewriter text-shadow to look debossed on organic paper */
+.typewriter-deboss {
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.65);
+}
+
+.typewriter-ink-deboss {
+  text-shadow: 0.5px 0.5px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* blinking block cursor */
+@keyframes blink-block {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: "█";
+  display: inline-block;
+  margin-left: 4px;
+  color: #d97706; /* amber-600 */
+  animation: blink-block 1s infinite;
+}
+
+.cursor-blink-red::after {
+  content: "█";
+  display: inline-block;
+  margin-left: 4px;
+  color: #ef4444;
+  animation: blink-block 1s infinite;
+}
+
+/* CRT monitor flickering */
+@keyframes crt-flicker {
+  0% { opacity: 0.985; }
+  50% { opacity: 0.995; }
+  100% { opacity: 0.985; }
+}
+.crt-monitor {
+  animation: crt-flicker 0.15s infinite;
+}
+
+/* Stamp aesthetics */
+.military-stamp {
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase;
+  border: 3px double currentColor;
+  padding: 4px 12px;
+  transform: rotate(-6deg);
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  display: inline-block;
+  border-radius: 2px;
+  opacity: 0.9;
+}
+
+/* Authentic mechanical key button */
+.btn-key {
+  background: linear-gradient(to bottom, #3f3f46, #181c20);
+  border: 2px solid #52525b;
+  box-shadow: 0 4px 0 #000;
+  transition: all 0.1s;
+}
+
+.btn-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #000;
+}
